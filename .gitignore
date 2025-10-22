@@ -1,0 +1,12 @@
+# Python
+*.pyc
+_pycache_/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# Environment
+venv/
+.env

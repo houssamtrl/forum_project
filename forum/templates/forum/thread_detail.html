@@ -1,0 +1,43 @@
+{% extends 'forum/base.html' %}
+{% block content %}
+<h2>{{ thread.title }}</h2>
+<p>{{ thread.body }}</p>
+{% if thread.image %}
+<img src="{{ thread.image.url }}" alt="Thread Image" style="max-width:300px;">
+{% endif %}
+{% if thread.video %}
+<video width="320" controls>
+  <source src="{{ thread.video.url }}" type="video/mp4">
+</video>
+{% endif %}
+<hr>
+<h4>Replies</h4>
+<ul class="list-group mb-3">
+    {% for post in posts %}
+    <li class="list-group-item">
+        <strong>{{ post.author.username }}:</strong> {{ post.content }}
+        {% if post.image %}
+        <br><img src="{{ post.image.url }}" style="max-width:200px;">
+        {% endif %}
+        {% if post.video %}
+        <br><video width="200" controls>
+            <source src="{{ post.video.url }}" type="video/mp4">
+        </video>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item">No replies yet.</li>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<h3>Reply to the thread :</h3>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">reply</button>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Login</a> to reply.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'forum/base.html' %}
+{% block content %}
+<h3>Edit Post</h3>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Save</button>
+  <a href="{% url 'thread_detail' post.thread.id %}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+{% endblock %}

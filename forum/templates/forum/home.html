@@ -1,0 +1,15 @@
+{% extends 'forum/base.html' %}
+{% block content %}
+<h2>Threads</h2>
+<a href="{% url 'create_thread' %}" class="btn btn-success mb-3">Create Thread +</a>
+<ul class="list-group">
+    {% for thread in threads %}
+    <li class="list-group-item">
+        <a href="{% url 'thread_detail' thread.id %}">{{ thread.title }}</a>
+        <small class="text-muted">by {{ thread.author.username }}</small>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No threads yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
